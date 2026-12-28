@@ -7,21 +7,25 @@ import java.sql.Types;
 
 public class TestStoreFunction {
 
-	public static void main(String[] args) throws Exception {
+    public static void main(String[] args) throws Exception {
 
-		Class.forName("com.mysql.cj.jdbc.Driver");
+        Class.forName("com.mysql.cj.jdbc.Driver");
 
-		Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+        Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/rays", "root", "root");
 
-		CallableStatement call = conn.prepareCall("{CALL squareProc(?, ?)}");
+        CallableStatement call = conn.prepareCall(
+            "{? = CALL squareNum(?)}");
 
-		call.setInt(1, 5);                         // Parameter 1: Input
-		call.registerOutParameter(2, Types.INTEGER); // Parameter 2: Output
+        call.registerOutParameter(1, Types.INTEGER);
 
-		call.execute();
+        call.setInt(2, 5);
 
-		System.out.println("Square: " + call.getInt(2));
+        call.execute();
 
-	}
+        System.out.println("Square: " + call.getInt(1));
 
+        call.close();
+        conn.close();
+    }
 }
