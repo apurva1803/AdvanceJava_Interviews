@@ -1,4 +1,4 @@
-package com.rays;
+package com.rays.sql;
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
